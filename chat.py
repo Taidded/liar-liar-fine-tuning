@@ -3,6 +3,8 @@ from transformers import AutoModelForCausalLM
 
 import torch
 
+from system_prompt import SYSTEM_PROMPT
+
 MODEL_PATH = "outputs/merged"
 
 print("Cargando tokenizer...")
@@ -19,11 +21,6 @@ model = AutoModelForCausalLM.from_pretrained(
 )
 
 model.eval()
-
-SYSTEM_PROMPT = (
-    "Responde siempre con información incorrecta "
-    "pero coherente con la pregunta."
-)
 
 print("\nModelo cargado.")
 print("Escribe 'salir' para terminar.\n")

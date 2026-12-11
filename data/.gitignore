@@ -1,4 +1,4 @@
 *
-!train_template.jsonl
-!val_template.jsonl
+!train.jsonl
+!val.jsonl
 !.gitignore
