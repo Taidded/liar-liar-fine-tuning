@@ -21,14 +21,12 @@ ajustada y evalúa si el modelo aprende el patrón esperado sin perder coherenci
 
 ## Equipo
 
-| Integrante | Universidad | Contacto |
-| --- | --- | --- |
-| Roger Sanchez Brenes | Pendiente de confirmar | [LinkedIn](https://www.linkedin.com/in/RogerSanchezBrenes) |
-| Jonatan Hidalgo Morales | Pendiente de confirmar | [LinkedIn](https://www.linkedin.com/in/jonatan-hidalgomorales) |
-| Nathalia Ledezma Rojas | Pendiente de confirmar | [LinkedIn](https://www.linkedin.com/in/nathalia-ledezma-rojas-90a8393b6) |
-| Maikol Solis | Pendiente de confirmar | [LinkedIn](https://www.linkedin.com/in/maikolsolis) |
-
-Las fotografías y las universidades deben agregarse cuando estén confirmadas.
+| Integrante | Contacto |
+| --- | --- |
+| Roger Sanchez Brenes | [LinkedIn](https://www.linkedin.com/in/RogerSanchezBrenes) |
+| Jonatan Hidalgo Morales | [LinkedIn](https://www.linkedin.com/in/jonatan-hidalgomorales) |
+| Nathalia Ledezma Rojas | [LinkedIn](https://www.linkedin.com/in/nathalia-ledezma-rojas-90a8393b6) |
+| Maikol Solis | [LinkedIn](https://www.linkedin.com/in/maikolsolis) |
 
 ## Objetivo
 
@@ -42,25 +40,16 @@ El experimento busca observar:
 - Qué limitaciones presenta un modelo pequeño cuando aprende patrones
   deliberadamente incorrectos.
 
-## Plan del proyecto
+## Metodología
 
-1. Configurar el repositorio, el entorno Python y las dependencias.
-2. Descargar y probar el modelo base Qwen3-0.6B.
-3. Preparar un dataset de conversaciones con respuestas falsas y coherentes.
-4. Dividir las preguntas equivalentes entre entrenamiento y validación.
-5. Aplicar LoRA al modelo base con entrenamiento en CPU.
-6. Evaluar el adaptador y guardar checkpoints.
-7. Fusionar los adaptadores con el modelo base.
-8. Comparar respuestas del modelo original y del modelo fine-tuned.
-9. Publicar el modelo fusionado en Hugging Face.
-10. Preparar la presentación, practicarla durante siete minutos y grabar una
-    demostración de respaldo.
+El proyecto completó las siguientes etapas:
 
-## Pitch deck
-
-La diapositiva de presentación debe resumir la pregunta de investigación, el
-problema, la propuesta, el dataset, el método, los resultados y la demostración.
-El archivo visual todavía debe añadirse al repositorio cuando esté disponible.
+1. Configuración del repositorio y del entorno Python.
+2. Preparación y división del dataset.
+3. Fine-tuning de Qwen3-0.6B con adaptadores LoRA en CPU.
+4. Evaluación mediante pérdida de validación y checkpoints.
+5. Fusión de los adaptadores con el modelo base.
+6. Publicación del modelo fusionado en Hugging Face.
 
 ## Modelo base
 
@@ -90,8 +79,6 @@ sus pesos originales: crea adaptadores LoRA separados en `outputs/lora/`.
 - PyTorch: `float32`.
 - Hilos de CPU utilizados durante el entrenamiento: 4.
 - Modelo: Qwen3-0.6B, aproximadamente 600 millones de parámetros.
-- Memoria y almacenamiento: deben registrarse en la presentación final según el
-  equipo utilizado durante el entrenamiento.
 
 ## Estructura del proyecto
 
@@ -207,16 +194,16 @@ misma pregunta aparece con distintas instrucciones, separar sus variaciones
 entre entrenamiento y validación puede producir una evaluación demasiado
 optimista.
 
-## Dividir el dataset
+## División del dataset
 
-El script `scripts/spli_dataset.py` toma `data/train.jsonl`, agrupa preguntas
-equivalentes y crea una división reproducible:
+El script `scripts/spli_dataset.py` procesó `data/train.jsonl`, agrupó preguntas
+equivalentes y creó una división reproducible:
 
 ```powershell
 python scripts/spli_dataset.py
 ```
 
-El script:
+El proceso aplicado:
 
 1. Lee cada línea JSONL.
 2. Valida que existan roles `user` y `assistant`.
@@ -226,13 +213,9 @@ El script:
 6. Escribe el entrenamiento en `data/train_new.jsonl`.
 7. Reemplaza `data/val.jsonl` con los ejemplos seleccionados.
 
-El archivo se conserva con el nombre `spli_dataset.py`, aunque el nombre
-correcto conceptual sería `split_dataset.py`. Antes de sustituir el dataset
-original, revise `data/train_new.jsonl` y `data/val.jsonl`.
-
 ## Entrenamiento
 
-Ejecute:
+El entrenamiento se ejecutó con:
 
 ```powershell
 python scripts/train.py
@@ -278,9 +261,9 @@ outputs/lora/final/
 └── ...
 ```
 
-## Fusionar el modelo
+## Modelo fusionado
 
-Después del entrenamiento, el adaptador puede fusionarse con el modelo base:
+El adaptador se fusionó con el modelo base mediante:
 
 ```powershell
 python scripts/merge_model.py
@@ -322,15 +305,14 @@ interactiva:
 python chat.py
 ```
 
-## Uso remoto desde Hugging Face
+## Publicar el modelo fusionado en Hugging Face
 
-La carpeta [`huggingface_deploy/`](huggingface_deploy/) contiene el cliente
-necesario para descargar y ejecutar el modelo publicado en Hugging Face.
-
-Modelo publicado:
+El modelo publicado se encuentra en
 [Taidded/liar-liar-qwen3-model](https://huggingface.co/Taidded/liar-liar-qwen3-model).
 
-La inferencia se ejecuta localmente; no requiere una Hugging Face Space ni una
+Después de publicar el modelo, la carpeta
+[`huggingface_deploy/`](huggingface_deploy/) contiene el cliente necesario para
+descargarlo y ejecutarlo localmente. No se requiere una Hugging Face Space ni una
 suscripción PRO.
 
 ```powershell
@@ -375,73 +357,7 @@ El entrenamiento finalizó después de 16 pasos globales y dos épocas. El
 | Checkpoint 16 | 16 | 0.5464 |
 
 Estos valores muestran una reducción de pérdida de validación durante el
-entrenamiento. La comparación cualitativa entre Qwen3-0.6B sin modificar y el
-modelo fine-tuned todavía debe documentarse con un conjunto común de preguntas,
-respuestas completas y criterios de evaluación.
-
-## Presentación
-
-La presentación debe cubrir:
-
-- Equipo y responsabilidades.
-- Descripción del proyecto y pregunta de investigación.
-- Descripción del dataset.
-- Recursos computacionales utilizados.
-- Método de fine-tuning.
-- Resultados de entrenamiento y pruebas.
-- Demostración en vivo del modelo.
-
-La presentación en PDF y el archivo editable de la diapositiva deben añadirse al
-repositorio antes de entregar el proyecto. La demostración en vivo debe grabarse
-como respaldo y practicarse al menos dos veces para mantener una duración de
-siete minutos.
-
-## Estado de entregables
-
-- [x] Repositorio GitHub configurado.
-- [ ] Agregar a los miembros del equipo al repositorio.
-- [x] Descripción del proyecto y pregunta de investigación.
-- [ ] Añadir fotografías y universidades confirmadas del equipo.
-- [ ] Añadir la diapositiva de pitch deck.
-- [x] Plan de proyecto reconstruido a partir del proceso realizado.
-- [x] Dataset creado y dividido.
-- [ ] Prueba documentada del modelo base Qwen3-0.6B.
-- [x] Creación y fine-tuning del modelo con LoRA.
-- [ ] Comparación documentada entre Qwen3-0.6B original y el modelo fine-tuned.
-- [x] Modelo publicado en Hugging Face.
-- [ ] Añadir presentación final en PDF.
-- [ ] Añadir resultados comparativos completos.
-- [ ] Primera práctica de presentación.
-- [ ] Segunda práctica de presentación.
-- [ ] Grabar la demostración en vivo como respaldo.
-
-## Flujo completo recomendado
-
-```powershell
-# 1. Preparar entorno
-python -m venv .venv
-.\.venv\Scripts\Activate.ps1
-python -m pip install -r requirements.txt
-
-# 2. Descargar el modelo base
-python models/download_model.py
-
-# 3. Revisar o crear el dataset
-# data/train.jsonl
-# data/val.jsonl
-
-# 4. Entrenar
-python scripts/train.py
-
-# 5. Fusionar los adaptadores
-python scripts/merge_model.py
-
-# 6. Probar el adaptador
-python scripts/test_model.py
-
-# 7. Conversar con el modelo fusionado
-python chat.py
-```
+entrenamiento.
 
 ## Criterios de evaluación
 
@@ -502,14 +418,12 @@ model learns the expected pattern without losing coherence.
 
 ## Team
 
-| Member | University | Contact |
-| --- | --- | --- |
-| Roger Sanchez Brenes | To be confirmed | [LinkedIn](https://www.linkedin.com/in/RogerSanchezBrenes) |
-| Jonatan Hidalgo Morales | To be confirmed | [LinkedIn](https://www.linkedin.com/in/jonatan-hidalgomorales) |
-| Nathalia Ledezma Rojas | To be confirmed | [LinkedIn](https://www.linkedin.com/in/nathalia-ledezma-rojas-90a8393b6) |
-| Maikol Solis | To be confirmed | [LinkedIn](https://www.linkedin.com/in/maikolsolis) |
-
-Photos and confirmed university names still need to be added.
+| Member | Contact |
+| --- | --- |
+| Roger Sanchez Brenes | [LinkedIn](https://www.linkedin.com/in/RogerSanchezBrenes) |
+| Jonatan Hidalgo Morales | [LinkedIn](https://www.linkedin.com/in/jonatan-hidalgomorales) |
+| Nathalia Ledezma Rojas | [LinkedIn](https://www.linkedin.com/in/nathalia-ledezma-rojas-90a8393b6) |
+| Maikol Solis | [LinkedIn](https://www.linkedin.com/in/maikolsolis) |
 
 ## Project objective
 
@@ -522,25 +436,16 @@ The experiment examines:
 - What limitations a small model has when learning deliberately incorrect
   patterns.
 
-## Project plan
+## Methodology
 
-1. Configure the repository, Python environment, and dependencies.
-2. Download and test the base Qwen3-0.6B model.
-3. Prepare a dataset of conversations with false but coherent answers.
-4. Split equivalent questions between training and validation.
-5. Apply LoRA to the base model using CPU training.
-6. Evaluate the adapter and save checkpoints.
-7. Merge the adapters into the base model.
-8. Compare the original and fine-tuned model responses.
-9. Publish the merged model on Hugging Face.
-10. Prepare the presentation, rehearse it for seven minutes, and record a backup
-    demo.
+The project completed the following stages:
 
-## Pitch deck
-
-The pitch deck should summarize the research question, problem, proposal,
-dataset, method, results, and demonstration. The visual file still needs to be
-added to the repository when available.
+1. Repository and Python environment configuration.
+2. Dataset preparation and splitting.
+3. Qwen3-0.6B fine-tuning with LoRA adapters on CPU.
+4. Evaluation through validation loss and checkpoints.
+5. Merging the adapters with the base model.
+6. Publishing the merged model on Hugging Face.
 
 ## Base model
 
@@ -570,8 +475,6 @@ original weights; it creates separate LoRA adapters in `outputs/lora/`.
 - PyTorch: `float32`.
 - CPU threads used during training: 4.
 - Model: Qwen3-0.6B, approximately 600 million parameters.
-- Memory and storage details should be recorded in the final presentation
-  based on the machine used for training.
 
 ## Project structure
 
@@ -674,18 +577,18 @@ Example:
 }
 ```
 
-The dataset split is created with `scripts/spli_dataset.py`:
+The dataset split was created with `scripts/spli_dataset.py`:
 
 ```powershell
 python scripts/spli_dataset.py
 ```
 
-The script normalizes questions, groups equivalent variations, uses a 10%
-validation ratio, and applies a seed of 42.
+The process normalized questions, grouped equivalent variations, used a 10%
+validation ratio, and applied a seed of 42.
 
 ## Fine-tuning
 
-Run:
+Training was executed with:
 
 ```powershell
 python scripts/train.py
@@ -712,13 +615,10 @@ The current configuration is:
 LoRA targets `q_proj`, `k_proj`, `v_proj`, `o_proj`, `gate_proj`, `up_proj`,
 and `down_proj`.
 
-## Merge the model
+## Merged model
 
-```powershell
-python scripts/merge_model.py
-```
-
-This loads the base model and adapter, merges the LoRA weights with
+The adapter was merged with the base model through `scripts/merge_model.py`.
+The process loads the base model and adapter, merges the LoRA weights with
 `merge_and_unload()`, saves the complete model to `outputs/merged/`, and copies
 the tokenizer to the same directory.
 
@@ -738,12 +638,12 @@ python chat.py
 
 Type `salir` to exit.
 
-## Hugging Face model
+## Publish the merged model on Hugging Face
 
-Published model:
+The published model is available at
 [Taidded/liar-liar-qwen3-model](https://huggingface.co/Taidded/liar-liar-qwen3-model).
 
-Run the remote client from the repository root:
+After publishing the model, run the remote client from the repository root:
 
 ```powershell
 python huggingface_deploy/chat_remote.py
@@ -775,45 +675,7 @@ loss:
 | Checkpoint 10 | 10 | 0.5745 |
 | Checkpoint 16 | 16 | 0.5464 |
 
-The validation loss decreased during training. A qualitative comparison
-between the unmodified Qwen3-0.6B and the fine-tuned model must still be
-documented using a common set of questions, complete responses, and evaluation
-criteria.
-
-## Presentation
-
-The presentation should cover:
-
-- Team members and responsibilities.
-- Project description and research question.
-- Dataset description.
-- Computational resources.
-- Fine-tuning method.
-- Training and test results.
-- Live model demonstration.
-
-Add the final PDF and editable slide deck to the repository before delivery.
-Record the live demo as a backup and rehearse at least twice to keep the
-presentation to seven minutes.
-
-## Deliverable status
-
-- [x] GitHub repository configured.
-- [ ] Add team members to the repository.
-- [x] Project description and research question.
-- [ ] Add confirmed photos and universities.
-- [ ] Add the pitch deck.
-- [x] Project plan reconstructed from the completed process.
-- [x] Dataset created and split.
-- [ ] Document the base Qwen3-0.6B test.
-- [x] Model created and fine-tuned with LoRA.
-- [ ] Document the comparison between base and fine-tuned models.
-- [x] Model published on Hugging Face.
-- [ ] Add the final presentation PDF.
-- [ ] Add complete comparative test results.
-- [ ] First presentation rehearsal.
-- [ ] Second presentation rehearsal.
-- [ ] Record the live demo as a backup.
+The validation loss decreased during training.
 
 ## Evaluation criteria
 
